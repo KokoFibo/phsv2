@@ -18,7 +18,7 @@ npm install && npm run build
 composer dev              # php artisan serve + vite
 ```
 
-Login awal (dari seeder): **kokonacci@gmail.com** / **12345678** — nama *Anton Phan*, role Developer (akses penuh).
+Login awal (dari seeder): **kokonacci@gmail.com** / **12345678** — nama _Anton Phan_, role Developer (akses penuh).
 Ganti password setelah login pertama (Settings → Security).
 
 Data contoh (opsional): `php artisan db:seed --class=DemoSeeder`
@@ -29,12 +29,12 @@ Hierarki (tertinggi → terendah): **Developer › Administrator › Petugas Ent
 Peran yang lebih tinggi dapat mengelola akun di tingkatnya sendiri dan di bawahnya, tidak sebaliknya.
 Akun dengan tingkat di atas Anda **tidak ditampilkan** dan tidak bisa diubah (404).
 
-| Role | Nilai | Akses |
-|---|---|---|
-| Nonaktif | 0 | Tidak bisa masuk (berlaku langsung walau sedang login) |
-| Petugas Entry Data | 1 | Dashboard, daftar/tambah/ubah/hapus umat, ekspor, Panduan, pengaturan sendiri |
-| Administrator | 2 | + data master, pengguna, **Arsip Terhapus** (pulihkan umat). Dapat membuat/mengubah akun sampai Administrator |
-| Developer | 3 | Akses penuh; **satu-satunya** yang dapat membuat/mengubah akun Developer, melihat menu **Import data**, dan menghapus permanen dari Arsip Terhapus. Minimal satu Developer harus tetap ada |
+| Role               | Nilai | Akses                                                                                                                                                                                      |
+| ------------------ | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Nonaktif           | 0     | Tidak bisa masuk (berlaku langsung walau sedang login)                                                                                                                                     |
+| Petugas Entry Data | 1     | Dashboard, daftar/tambah/ubah/hapus umat, ekspor, Panduan, pengaturan sendiri                                                                                                              |
+| Administrator      | 2     | + data master, pengguna, **Arsip Terhapus** (pulihkan umat). Dapat membuat/mengubah akun sampai Administrator                                                                              |
+| Developer          | 3     | Akses penuh; **satu-satunya** yang dapat membuat/mengubah akun Developer, melihat menu **Import data**, dan menghapus permanen dari Arsip Terhapus. Minimal satu Developer harus tetap ada |
 
 Semua hal yang berkaitan dengan Developer (menu Import data, akun Developer di daftar pengguna, peran Developer di Panduan, hapus permanen) **hanya tampil untuk Developer**.
 
@@ -44,10 +44,10 @@ atau isi password manual. Reset password juga bisa dikirim dari daftar pengguna.
 ## Fitur utama
 
 - **Filter berjenjang**: Kota → Group → Vihara (memilih vihara otomatis mengisi kota & group; memilih kota mempersempit group & vihara), ditambah pandita, tahun mohon Tao, umur (rentang), gender, status, vegetarian, Sidang Dharma 3 hari. Filter tersimpan di URL (bisa dibagikan).
-- Form umat dengan pemilih berjenjang yang sama, default vihara/pandita dari preferensi pengguna, deteksi duplikat (nama + tgl lahir), pratinjau tanggal lunar, tombol *Save & add another*.
+- Form umat dengan pemilih berjenjang yang sama, default vihara/pandita dari preferensi pengguna, deteksi duplikat (nama + tgl lahir), pratinjau tanggal lunar, tombol _Save & add another_.
 - Dashboard: statistik, grafik per bulan (tahun ini vs lalu), per kota, gender, ulang tahun 30 hari ke depan, entri terbaru.
 - Ekspor **Excel** (PhpSpreadsheet, bergaya), **PDF** (Browsershot, mendukung huruf Mandarin), dan **kirim via e-mail** (lampiran sesuai filter).
-- **Lokasi di peta:** form umat punya bagian *Lokasi di peta* (OpenStreetMap + Leaflet, tanpa API key): klik peta, seret pin, cari alamat (Nominatim), pakai lokasi perangkat, atau tempel koordinat dari Google Maps. Koordinat disimpan di `dataumats.latitude/longitude` (jalankan `php artisan migrate`), tampil sebagai peta kecil di detail umat dengan tombol *Lihat peta* dan *Rute*, dan ikut diekspor ke Excel. Butuh internet untuk memuat tile peta; lokasi perangkat butuh HTTPS/localhost.
+- **Lokasi di peta:** form umat punya bagian _Lokasi di peta_ (OpenStreetMap + Leaflet, tanpa API key): klik peta, seret pin, cari alamat (Nominatim), pakai lokasi perangkat, atau tempel koordinat dari Google Maps. Koordinat disimpan di `dataumats.latitude/longitude` (jalankan `php artisan migrate`), tampil sebagai peta kecil di detail umat dengan tombol _Lihat peta_ dan _Rute_, dan ikut diekspor ke Excel. Butuh internet untuk memuat tile peta; lokasi perangkat butuh HTTPS/localhost.
 - Master data lengkap dengan dialog CRUD; penghapusan dicegah jika masih punya turunan.
 - Hapus umat = pindah ke **Arsip Terhapus** (Administrator ke atas): daftar umat terhapus (siapa & kapan), tombol **Pulihkan**; hapus permanen khusus Developer. Tercatat `created_by`/`updated_by`/`deleted_by`.
 - Ekspor Excel dan PDF mencantumkan **nama pengekspor** dan waktu ekspor.
@@ -59,9 +59,9 @@ atau isi password manual. Reset password juga bisa dikirim dari daftar pengguna.
 
 Menu **Import data** (**khusus Developer** — disembunyikan dari peran lain dan dijaga di server):
 
-1. **Spreadsheet (.xlsx/.xls/.csv)** — unduh template, isi, unggah → *Preview* (jumlah valid / bermasalah / duplikat, daftar error per baris) → *Import*. Opsi: otomatis membuat kota/group/vihara/pandita yang belum ada; lewati umat yang sudah ada (nama + tgl lahir sama).
+1. **Spreadsheet (.xlsx/.xls/.csv)** — unduh template, isi, unggah → _Preview_ (jumlah valid / bermasalah / duplikat, daftar error per baris) → _Import_. Opsi: otomatis membuat kota/group/vihara/pandita yang belum ada; lewati umat yang sudah ada (nama + tgl lahir sama).
 2. **Database lama (.sql)** — unggah hasil `mysqldump` dari phs12. Kota, group, vihara, pandita, umat (dan opsional user) diimpor dengan **ID yang sama**.
-   Mode *Merge* (upsert per ID) atau *Replace all*. Akun yang sudah ada tidak pernah ditimpa; password lama (bcrypt) tetap berlaku.
+   Mode _Merge_ (upsert per ID) atau _Replace all_. Akun yang sudah ada tidak pernah ditimpa; password lama (bcrypt) tetap berlaku.
    Konversi otomatis: gender `Laki-laki/Perempuan` → `male/female`, status → `active/inactive/moved/deceased`, tanggal `0000-00-00` → kosong.
 
    **Tidak perlu mengubah `php.ini`:** file diunggah bertahap (potongan ±1 MB, di bawah batas bawaan PHP 2 MB), disambung di server,
@@ -78,7 +78,7 @@ Menu **Import data** (**khusus Developer** — disembunyikan dari peran lain dan
 
 - `MAIL_*` di `.env` (default `log`, e-mail ditulis ke `storage/logs`).
 - Kirim daftar via e-mail dijalankan setelah response (`dispatchAfterResponse`) — **tidak perlu queue worker**.
-- **PDF tanpa instalasi:** tombol *Ekspor → PDF* membuka halaman cetak lalu dialog "Simpan sebagai PDF" milik browser (huruf Mandarin tampil benar karena memakai font di komputer pengguna). Tidak ada yang perlu dipasang.
+- **PDF tanpa instalasi:** tombol _Ekspor → PDF_ membuka halaman cetak lalu dialog "Simpan sebagai PDF" milik browser (huruf Mandarin tampil benar karena memakai font di komputer pengguna). Tidak ada yang perlu dipasang.
 - **PDF langsung unduh + lampiran email (opsional):** jalankan `npm install puppeteer` di folder proyek — otomatis terdeteksi (atau paksa dengan `PDF_SERVER=true`). Di Linux pasang juga font CJK (mis. `fonts-noto-cjk`). Excel tidak butuh itu.
 
 ## Bahasa & tema
@@ -91,20 +91,20 @@ Teks UI ada di `resources/js/locales/{id,zh_TW}.js`; teks server (toast, e-mail,
 
 Istilah Mandarin disesuaikan dengan pemakaian di formulir 求道簿 dan materi resmi 一貫道／天道 (bukan terjemahan harfiah).
 
-| Di aplikasi | Indonesia | 繁體中文 | Catatan |
-|---|---|---|---|
-| Umat | Umat | 道親 | 求道人 = umat yang baru mohon Tao |
-| Vihara | Vihara | 佛堂 | "Vihara asal" = **求道佛堂** |
-| Pandita | Pandita | 點傳師 | (formal: 點道點傳師) |
-| Pengajak | Pengajak | 引師 | pasangan **保師**; bersama disebut 引保師 |
-| Penjamin | Penjamin | 保師 | |
-| Mohon Tao | Mohon Tao | 求道 | tanggal: 「國曆」求道日期 / 「農曆」求道日期 |
-| Chien Khun | Chien Khun | 乾坤童女 | 乾/坤 (≥17 th), 童/女 (≤16 th) |
-| Sidang Dharma 3 hari | Sidang Dharma 3 hari | 三天法會 (新道親法會) | |
-| Vegetarian total | Vegetarian total | 清口（全素） | |
-| Group | Group | 區別（區） | ⚠ asumsi: lihat catatan di bawah |
-| Kota | Kota | 城市 | |
-| Status: pindah / meninggal | Pindah / Meninggal | 已轉堂 / 已歸天 | |
+| Di aplikasi                | Indonesia            | 繁體中文              | Catatan                                      |
+| -------------------------- | -------------------- | --------------------- | -------------------------------------------- |
+| Umat                       | Umat                 | 道親                  | 求道人 = umat yang baru mohon Tao            |
+| Vihara                     | Vihara               | 佛堂                  | "Vihara asal" = **求道佛堂**                 |
+| Pandita                    | Pandita              | 點傳師                | (formal: 點道點傳師)                         |
+| Pengajak                   | Pengajak             | 引師                  | pasangan **保師**; bersama disebut 引保師    |
+| Penjamin                   | Penjamin             | 保師                  |                                              |
+| Mohon Tao                  | Mohon Tao            | 求道                  | tanggal: 「國曆」求道日期 / 「農曆」求道日期 |
+| Chien Khun                 | Chien Khun           | 乾坤童女              | 乾/坤 (≥17 th), 童/女 (≤16 th)               |
+| Sidang Dharma 3 hari       | Sidang Dharma 3 hari | 三天法會 (新道親法會) |                                              |
+| Vegetarian total           | Vegetarian total     | 清口（全素）          |                                              |
+| Group                      | Group                | 區別（區）            | ⚠ asumsi: lihat catatan di bawah             |
+| Kota                       | Kota                 | 城市                  |                                              |
+| Status: pindah / meninggal | Pindah / Meninggal   | 已轉堂 / 已歸天       |                                              |
 
 **Perlu dikonfirmasi:** padanan "Group" saya pilih **區別** karena di formulir 求道簿 tingkat di atas佛堂 bernama 區別.
 Jika di organisasi Anda "Group" lebih tepat disebut 組, cukup ganti di `resources/js/locales/zh_TW.js`
@@ -141,20 +141,28 @@ tests/                 Feature + Unit (PHPUnit), tests/frontend/smoke.mjs (rende
 - Menu **Panduan** (semua pengguna) menjelaskan pemakaian, peran, dan siapa yang bisa membuat akun siapa; fitur khusus Developer tidak dimasukkan.
 
 ## Catatan pembaruan skema
+
 Setelah memperbarui kode, jalankan `php artisan migrate` (menambah `latitude`/`longitude` dan `deleted_by` pada `dataumats`).
 
 ## Tidak diindeks mesin pencari / AI
+
 Situs ini privat. Lapisan yang dipasang (semuanya sudah ada di proyek):
+
 - `public/robots.txt`: `Disallow: /` untuk semua crawler, plus daftar eksplisit bot mesin pencari dan AI (GPTBot, ClaudeBot, Google-Extended, CCBot, PerplexityBot, Applebot-Extended, Bytespider, dll.).
 - Header `X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai` dan `TDM-Reservation: 1` pada **setiap respons** (middleware `NoIndex`; juga di `public/.htaccess` untuk file statis di Apache).
 - Meta robots di semua halaman, `public/ai.txt`, dan `public/.well-known/tdmrep.json` (opt-out text-and-data-mining).
 
 Nginx (file statis): tambahkan di blok `server`:
+
 ```nginx
 add_header X-Robots-Tag "noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai" always;
 add_header TDM-Reservation "1" always;
 ```
+
 Catatan: ini adalah permintaan yang dipatuhi crawler yang taat aturan, bukan penghalang teknis. Data umat tetap di balik login; untuk perlindungan lebih (bot nakal) aktifkan pemblokiran bot di CDN/firewall (mis. Cloudflare "Block AI bots") atau batasi akses lewat VPN/IP allowlist.
 
 ## Ikon PWA
+
 Ikon memakai logo PHS **tanpa bingkai** (full-bleed, termasuk versi maskable), dan layar splash memakai warna gradasi logo. Lencana browser di ikon Android muncul bila situs dibuka lewat HTTP atau ditambahkan lewat "Tambahkan ke layar utama": akses lewat **HTTPS** dan pasang dengan tombol **Pasang Aplikasi** agar terpasang sebagai aplikasi sungguhan (WebAPK) tanpa lencana.
+
+<!-- test -->
