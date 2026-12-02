@@ -1,0 +1,49 @@
+{
+    "id": "/",
+    "name": "PHS — Data Umat 道親資料",
+    "short_name": "PHS",
+    "description": "Pencatatan data umat vihara · 佛堂道親資料管理",
+    "lang": "id",
+    "dir": "ltr",
+    "start_url": "/dashboard?source=pwa",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#ffc04d",
+    "theme_color": "#161a26",
+    "categories": [
+        "productivity",
+        "business"
+    ],
+    "icons": [
+        {
+            "src": "/icons/icon-192x192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/icons/icon-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/icons/icon-maskable-192x192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "/icons/icon-maskable-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ],
+    "display_override": [
+        "standalone",
+        "minimal-ui"
+    ],
+    "prefer_related_applications": false
+}
