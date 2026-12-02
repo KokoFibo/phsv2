@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Services\Import\LegacyImporter;
 use App\Services\Import\SpreadsheetImporter;
 use App\Services\MemberExporter;
+use App\Support\Lookups;
 use App\Support\Toast;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -153,6 +154,7 @@ class ImportController extends Controller
 
             $r = $importer->run($path, commit: true, userId: $request->user()->id);
             @unlink($path);
+            Lookups::forgetAll(); // bulk inserts bypass model events
 
             return back()->with('import', ['type' => 'sheet-done', 'created' => $r['created'], 'skipped' => $r['duplicates'], 'failed' => $r['invalid']])
                 ->with('toast', Toast::ok(__(':n members imported.', ['n' => $r['created']])));
@@ -187,6 +189,7 @@ class ImportController extends Controller
             return back()->with('toast', Toast::error(__('Import failed: :reason', ['reason' => mb_substr($e->getMessage(), 0, 200)])));
         } finally {
             @unlink($path);
+            Lookups::forgetAll(); // rows were written with the query builder, bypassing model events
         }
 
         return back()->with('import', ['type' => 'legacy', 'tables' => $r['tables'], 'warnings' => $r['warnings']])

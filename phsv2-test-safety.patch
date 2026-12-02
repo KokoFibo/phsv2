@@ -1,0 +1,53 @@
+diff -ruN b/phpunit.xml c/phpunit.xml
+--- b/phpunit.xml	2026-12-02 12:36:08.159059622 +0000
++++ c/phpunit.xml	2026-12-02 13:05:22.769785712 +0000
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+-         bootstrap="vendor/autoload.php"
++         bootstrap="tests/bootstrap.php"
+          colors="true">
+     <testsuites>
+         <testsuite name="Unit"><directory>tests/Unit</directory></testsuite>
+@@ -11,14 +11,14 @@
+         <include><directory>app</directory></include>
+     </source>
+     <php>
+-        <env name="APP_ENV" value="testing"/>
++        <env name="APP_ENV" value="testing" force="true"/>
+         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
+         <env name="BCRYPT_ROUNDS" value="4"/>
+-        <env name="CACHE_STORE" value="array"/>
+-        <env name="DB_CONNECTION" value="sqlite"/>
+-        <env name="DB_DATABASE" value=":memory:"/>
++        <env name="CACHE_STORE" value="array" force="true"/>
++        <env name="DB_CONNECTION" value="sqlite" force="true"/>
++        <env name="DB_DATABASE" value=":memory:" force="true"/>
+         <env name="MAIL_MAILER" value="array"/>
+         <env name="QUEUE_CONNECTION" value="sync"/>
+-        <env name="SESSION_DRIVER" value="array"/>
++        <env name="SESSION_DRIVER" value="array" force="true"/>
+     </php>
+ </phpunit>
+diff -ruN b/tests/bootstrap.php c/tests/bootstrap.php
+--- b/tests/bootstrap.php	1970-01-01 00:00:00.000000000 +0000
++++ c/tests/bootstrap.php	2026-12-02 13:05:22.778395927 +0000
+@@ -0,0 +1,17 @@
++<?php
++
++/*
++ | Safety net for the test suite.
++ |
++ | With a cached configuration (php artisan optimize / config:cache) Laravel ignores phpunit.xml: the tests
++ | then run against the REAL database (RefreshDatabase wipes it with migrate:fresh) and with CSRF protection
++ | switched on, so every POST/PUT/DELETE test fails. Refuse to start instead of doing that silently.
++ */
++require __DIR__.'/../vendor/autoload.php';
++
++if (is_file(__DIR__.'/../bootstrap/cache/config.php')) {
++    fwrite(STDERR, "\nRefusing to run the tests: bootstrap/cache/config.php exists (cached configuration).\n"
++        ."Run `php artisan config:clear` first, or use `composer test` (it does that for you).\n"
++        ."After testing on a server, run `php artisan optimize` again.\n\n");
++    exit(1);
++}

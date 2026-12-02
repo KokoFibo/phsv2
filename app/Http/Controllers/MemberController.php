@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\MemberRequest;
 use App\Models\Dataumat;
-use App\Services\Hierarchy;
+use App\Support\Lookups;
 use App\Support\MemberFilters;
 use App\Support\Paginated;
 use App\Support\Toast;
@@ -28,15 +28,13 @@ class MemberController extends Controller
             ->paginate($f['per_page'])
             ->withQueryString();
 
-        $years = Dataumat::query()->whereNotNull('tgl_mohonTao')
-            ->pluck('tgl_mohonTao')->map(fn ($d) => (int) $d->year)->unique()->sortDesc()->values()->all();
-
         return Inertia::render('Members/Index', [
             'members' => Paginated::from($members, fn (Dataumat $m) => $m->toRow()),
             'filters' => $f,
-            'tree' => Hierarchy::tree(),
-            'panditas' => Hierarchy::panditas(),
-            'years' => $years,
+            // closures: evaluated only on full page loads, skipped by the partial reloads (search/filter/sort/page)
+            'tree' => fn () => Lookups::tree(),
+            'panditas' => fn () => Lookups::panditas(),
+            'years' => fn () => Lookups::years(),
             'statuses' => Dataumat::STATUSES,
             'canEdit' => true,
             'serverPdf' => \App\Services\MemberExporter::serverPdfAvailable(),
@@ -55,8 +53,8 @@ class MemberController extends Controller
                 'vihara_id' => $request->integer('vihara') ?: $user->vihara_id,
                 'pandita_id' => $request->integer('pandita') ?: $user->pandita_id,
             ],
-            'tree' => Hierarchy::tree(),
-            'panditas' => Hierarchy::panditas(),
+            'tree' => Lookups::tree(),
+            'panditas' => Lookups::panditas(),
             'statuses' => Dataumat::STATUSES,
         ]);
     }
@@ -134,8 +132,8 @@ class MemberController extends Controller
                 'keterangan' => $member->keterangan,
             ],
             'defaults' => ['vihara_id' => null, 'pandita_id' => null],
-            'tree' => Hierarchy::tree(),
-            'panditas' => Hierarchy::panditas(),
+            'tree' => Lookups::tree(),
+            'panditas' => Lookups::panditas(),
             'statuses' => Dataumat::STATUSES,
         ]);
     }

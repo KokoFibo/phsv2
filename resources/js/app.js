@@ -7,6 +7,7 @@ import { createApp, h } from 'vue';
 import { createI18n } from 'vue-i18n';
 import '../css/app.css';
 import './composables/usePwa';
+import { setupAnalytics } from './analytics';
 import AppLayout from './layouts/AppLayout.vue';
 import AuthLayout from './layouts/AuthLayout.vue';
 import id from './locales/id';
@@ -58,5 +59,6 @@ createInertiaApp({
         applyPrimeLocale(pv, i18n.global.locale.value);
         router.on('navigate', (e) => applyPrimeLocale(pv, e.detail.page.props.locale));
         app.mount(el);
+        setupAnalytics(router);
     },
 });
