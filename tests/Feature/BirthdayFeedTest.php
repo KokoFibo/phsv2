@@ -88,7 +88,7 @@ class BirthdayFeedTest extends TestCase
         $user = $this->user();
 
         foreach ([
-            $today->copy()->addDays(6)->toDateString(),  // one day too far
+            $today->copy()->addDays(5)->toDateString(),  // one day too far
             $today->copy()->subDay()->toDateString(),    // in the past
             'not-a-date',
             $today->format('Y').'-02-31',                // does not exist
@@ -99,8 +99,8 @@ class BirthdayFeedTest extends TestCase
         }
 
         // the last day of the window is still allowed
-        $last = $today->copy()->addDays(5)->toDateString();
-        $this->actingAs($user)->getJson('/dashboard/birthdays?date='.$last)->assertJson(['date' => $last, 'in_days' => 5]);
+        $last = $today->copy()->addDays(4)->toDateString();
+        $this->actingAs($user)->getJson('/dashboard/birthdays?date='.$last)->assertJson(['date' => $last, 'in_days' => 4]);
     }
 
     public function test_a_page_that_does_not_exist_falls_back_to_the_last_page(): void
@@ -139,12 +139,12 @@ class BirthdayFeedTest extends TestCase
         $this->member('Jauh', $today->copy()->addDays(40)->subYears(26)->toDateString()); // outside the window
 
         $this->actingAs($this->user())->get('/dashboard')->assertOk()->assertInertia(fn (AssertableInertia $page) => $page
-            ->has('birthdays.days', 6)
+            ->has('birthdays.days', 5)
             ->where('birthdays.days.0.date', $today->toDateString())
             ->where('birthdays.days.0.count', 1)
             ->where('birthdays.days.1.count', 0)
             ->where('birthdays.days.2.count', 2)
-            ->where('birthdays.days.5.date', $today->copy()->addDays(5)->toDateString()));
+            ->where('birthdays.days.4.date', $today->copy()->addDays(4)->toDateString()));
     }
 
     public function test_a_29_february_birthday_is_celebrated_on_1_march_in_a_common_year(): void

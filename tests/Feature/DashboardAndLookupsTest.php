@@ -62,7 +62,7 @@ class DashboardAndLookupsTest extends TestCase
             ->where('birthdays.in_days', 0)
             ->where('birthdays.items.0.nama_umat', 'Lahir Hari Ini')
             ->where('birthdays.items.0.turns', 30)
-            ->has('birthdays.days', 6)
+            ->has('birthdays.days', 5)
             ->where('birthdays.days.0.count', 1));
     }
 
@@ -76,7 +76,7 @@ class DashboardAndLookupsTest extends TestCase
             ->where('stats.vegetarian_pct', 0)
             ->where('birthdays.total', 0)
             ->has('birthdays.items', 0)
-            ->has('birthdays.days', 6));
+            ->has('birthdays.days', 5));
     }
 
     public function test_cached_hierarchy_is_refreshed_when_master_data_changes(): void

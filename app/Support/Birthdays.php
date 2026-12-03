@@ -14,7 +14,7 @@ use Carbon\CarbonImmutable;
 class Birthdays
 {
     /** How many days after today can be browsed. */
-    public const WINDOW = 5;
+    public const WINDOW = 4; // today + 4 = the 5 tabs of the dashboard card
 
     public const PER_PAGE = 5;
 
