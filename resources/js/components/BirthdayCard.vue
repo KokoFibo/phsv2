@@ -16,7 +16,7 @@ const props = defineProps({ initial: { type: Object, required: true } });
 const { t, locale } = useI18n();
 
 const CACHE_MS = 60_000; // revisiting a day/page within a minute is instant
-const days = ref([]); // [{ date, count }] today … today + 5
+const days = ref([]); // [{ date, count }]: today + the next 4 days = the 5 tabs
 const view = ref({ date: '', in_days: 0, page: 1, per_page: 5, total: 0, last_page: 1, items: [] }); // what the list shows
 const target = reactive({ date: '', page: 1 }); // what was asked for (the chip highlights this immediately)
 const loading = ref(false);
@@ -141,11 +141,12 @@ const chipStyle = (c) =>
 
 <template>
     <section class="surface flex flex-col p-4 sm:p-5">
-        <h2 class="mb-3 font-semibold">{{ $t('dashboard.birthdays') }}</h2>
+        <!-- text-balance: on a phone a long title breaks into two even lines instead of leaving one orphan word -->
+        <h2 class="mb-3 text-balance font-semibold leading-snug">{{ $t('dashboard.birthdays') }}</h2>
 
-        <!-- the days you can pick (today + the next 5); the small number is how many birthdays that day -->
+        <!-- the 5 day tabs (today + the next 4); the small number is how many birthdays that day -->
         <div
-            role="group"
+            role="tablist"
             :aria-label="$t('dashboard.birthdays')"
             class="grid gap-1.5 sm:gap-2"
             :style="{ gridTemplateColumns: `repeat(${chips.length}, minmax(0, 1fr))` }"
@@ -157,8 +158,11 @@ const chipStyle = (c) =>
                 :key="c.date"
                 :ref="(el) => (el ? chipEls.set(c.date, el) : chipEls.delete(c.date))"
                 type="button"
+                role="tab"
+                :id="`bday-tab-${c.date}`"
+                aria-controls="bday-panel"
                 :tabindex="c.date === target.date ? 0 : -1"
-                :aria-pressed="c.date === target.date"
+                :aria-selected="c.date === target.date"
                 :aria-label="c.label"
                 class="flex h-[4.5rem] min-w-0 flex-col items-center justify-center gap-1 rounded-xl border transition-colors"
                 :class="c.date === target.date ? '' : c.today ? 'hairline border-[var(--p-primary-color)] hover:bg-black/5 dark:hover:bg-white/5' : 'hairline hover:bg-black/5 dark:hover:bg-white/5'"
@@ -181,13 +185,16 @@ const chipStyle = (c) =>
         </div>
 
         <!-- list: fixed height = 5 rows, so every state fits the same box -->
-        <div class="relative mt-1 h-[19.5rem]" :aria-busy="loading">
+        <div id="bday-panel" role="tabpanel" :aria-labelledby="`bday-tab-${target.date}`" class="relative mt-1 h-[19.5rem]" :aria-busy="loading">
             <ul v-if="view.items.length && !failed" class="divide-y hairline transition-opacity" :class="loading ? 'opacity-50' : ''">
-                <li v-for="b in view.items" :key="b.id" class="flex h-[3.75rem] items-center gap-3">
-                    <Avatar :label="b.nama_umat.charAt(0)" shape="circle" class="shrink-0 !h-10 !w-10" />
-                    <button type="button" class="min-w-0 flex-1 text-left" @click="open(b.id)">
-                        <span class="block truncate text-sm font-medium">{{ b.nama_umat }} <span v-if="b.mandarin" class="muted">{{ b.mandarin }}</span></span>
-                        <span class="muted block truncate text-xs">{{ $t('dashboard.turns', { n: b.turns }) }}</span>
+                <li v-for="b in view.items" :key="b.id" class="flex h-[3.75rem] items-center gap-2">
+                    <!-- the whole left part of the row is the tap target (not just the two text lines) -->
+                    <button type="button" class="flex h-full min-w-0 flex-1 items-center gap-3 rounded-lg text-left transition-colors active:bg-black/5 dark:active:bg-white/5" @click="open(b.id)">
+                        <Avatar :label="b.nama_umat.charAt(0)" shape="circle" class="shrink-0 !h-10 !w-10" />
+                        <span class="min-w-0 flex-1">
+                            <span class="block truncate text-sm font-medium">{{ b.nama_umat }} <span v-if="b.mandarin" class="muted">{{ b.mandarin }}</span></span>
+                            <span class="muted block truncate text-xs">{{ $t('dashboard.turns', { n: b.turns }) }}</span>
+                        </span>
                     </button>
                     <!-- fixed slot: rows without a phone number keep the same layout -->
                     <span class="flex h-10 w-10 shrink-0 items-center justify-center">
