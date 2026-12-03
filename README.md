@@ -45,7 +45,7 @@ atau isi password manual. Reset password juga bisa dikirim dari daftar pengguna.
 
 - **Filter berjenjang**: Kota → Group → Vihara (memilih vihara otomatis mengisi kota & group; memilih kota mempersempit group & vihara), ditambah pandita, tahun mohon Tao, umur (rentang), gender, status, vegetarian, Sidang Dharma 3 hari. Filter tersimpan di URL (bisa dibagikan).
 - Form umat dengan pemilih berjenjang yang sama, default vihara/pandita dari preferensi pengguna, deteksi duplikat (nama + tgl lahir), pratinjau tanggal lunar, tombol *Save & add another*.
-- Dashboard: statistik, grafik per bulan (tahun ini vs lalu), per kota, gender, ulang tahun 30 hari ke depan, entri terbaru.
+- Dashboard: statistik, grafik per bulan (tahun ini vs lalu), per kota, gender, hari ulang tahun umat 5 hari ke depan, entri terbaru.
 - Ekspor **Excel** (PhpSpreadsheet, bergaya), **PDF** (Browsershot, mendukung huruf Mandarin), dan **kirim via e-mail** (lampiran sesuai filter).
 - **Lokasi di peta:** form umat punya bagian *Lokasi di peta* (OpenStreetMap + Leaflet, tanpa API key): klik peta, seret pin, cari alamat (Nominatim), pakai lokasi perangkat, atau tempel koordinat dari Google Maps. Koordinat disimpan di `dataumats.latitude/longitude` (jalankan `php artisan migrate`), tampil sebagai peta kecil di detail umat dengan tombol *Lihat peta* dan *Rute*, dan ikut diekspor ke Excel. Butuh internet untuk memuat tile peta; lokasi perangkat butuh HTTPS/localhost.
 - Master data lengkap dengan dialog CRUD; penghapusan dicegah jika masih punya turunan.
@@ -93,7 +93,7 @@ Istilah Mandarin disesuaikan dengan pemakaian di formulir 求道簿 dan materi r
 
 | Di aplikasi | Indonesia | 繁體中文 | Catatan |
 |---|---|---|---|
-| Umat | Umat | 道親 | 求道人 = umat yang baru mohon Tao |
+| Umat | Umat | 道親 | Selalu 道親 di seluruh aplikasi, termasuk umat baru; kolom "Nama umat" = 道親姓名（印尼文） |
 | Vihara | Vihara | 佛堂 | "Vihara asal" = **求道佛堂** |
 | Pandita | Pandita | 點傳師 | (formal: 點道點傳師) |
 | Pengajak | Pengajak | 引師 | pasangan **保師**; bersama disebut 引保師 |

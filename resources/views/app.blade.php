@@ -29,7 +29,7 @@
     </script>
     @if (config('services.ga'))
         <script async src="https://www.googletagmanager.com/gtag/js?id={{ config('services.ga') }}"></script>
-        <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ config('services.ga') }}');</script>
+        <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ config('services.ga') }}',{send_page_view:false});</script>
     @endif
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @inertiaHead

@@ -47,7 +47,7 @@ return [
     'attributes' => [
         'name' => '姓名', 'email' => '電子郵件', 'password' => '密碼', 'current_password' => '目前密碼',
         'role' => '角色', 'kota_id' => '城市', 'group_id' => '區別', 'vihara_id' => '佛堂', 'pandita_id' => '點傳師',
-        'nama_umat' => '印尼文姓名', 'nama_alias' => '別名', 'mandarin' => '中文姓名', 'gender' => '性別',
+        'nama_umat' => '道親姓名（印尼文）', 'nama_alias' => '別名', 'mandarin' => '中文姓名', 'gender' => '性別',
         'tgl_lahir' => '出生日期', 'alamat' => '地址', 'telp' => '聯絡電話', 'hp' => '手機', 'pengajak' => '引師',
         'latitude' => '緯度', 'longitude' => '經度', 'penjamin' => '保師', 'tgl_mohonTao' => '求道日期', 'tgl_sd3h' => '三天法會日期',
         'tgl_vtotal' => '清口（全素）日期', 'status' => '狀態', 'keterangan' => '備註', 'file' => '檔案', 'to' => '收件人',

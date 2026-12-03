@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\Role;
 use App\Mail\WelcomeUserMail;
 use App\Models\User;
-use App\Services\Hierarchy;
+use App\Support\Lookups;
 use App\Support\Paginated;
 use App\Support\Toast;
 use Illuminate\Http\RedirectResponse;
@@ -46,8 +46,8 @@ class UserController extends Controller
             ]),
             'filters' => ['search' => $search, 'role' => $role],
             'roles' => Role::optionsFor($actor->role),
-            'tree' => Hierarchy::tree(),
-            'panditas' => Hierarchy::panditas(),
+            'tree' => Lookups::tree(),
+            'panditas' => Lookups::panditas(),
         ]);
     }
 

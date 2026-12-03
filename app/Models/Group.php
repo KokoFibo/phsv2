@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Lookups;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -10,6 +11,13 @@ class Group extends Model
 {
     protected $table = 'groups';
     protected $guarded = ['id'];
+
+    protected static function booted(): void
+    {
+        // the cached city/group/vihara/pandita lists must never be stale
+        static::saved(fn () => Lookups::forgetHierarchy());
+        static::deleted(fn () => Lookups::forgetHierarchy());
+    }
 
     public function kota(): BelongsTo
     {

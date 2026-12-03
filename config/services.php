@@ -36,7 +36,8 @@ return [
     ],
 
 
-    'ga' => env('GA_MEASUREMENT_ID'),
+    // Google Analytics 4 measurement ID. Set GA_MEASUREMENT_ID= (empty) in .env to switch tracking off.
+    'ga' => env('GA_MEASUREMENT_ID', 'G-JFPN8XCJ1J'),
 
     'browsershot' => [
         'enabled' => env('PDF_SERVER'), // null = auto-detect node_modules/puppeteer

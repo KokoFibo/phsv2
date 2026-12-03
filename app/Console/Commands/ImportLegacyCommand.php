@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Services\Import\LegacyImporter;
+use App\Support\Lookups;
 use Illuminate\Console\Command;
 
 class ImportLegacyCommand extends Command
@@ -27,6 +28,7 @@ class ImportLegacyCommand extends Command
 
         ini_set('memory_limit', '2048M');
         $r = (new LegacyImporter())->run($file, $this->option('replace') ? 'replace' : 'merge', (bool) $this->option('users'));
+        Lookups::forgetAll();
 
         $this->table(['Table', 'Imported', 'Skipped'], array_map(fn ($t) => [$t['table'], $t['imported'], $t['skipped']], $r['tables']));
         foreach ($r['warnings'] as $w) {

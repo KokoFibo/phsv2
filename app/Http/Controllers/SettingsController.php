@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\Hierarchy;
+use App\Support\Lookups;
 use App\Support\Toast;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -16,8 +16,8 @@ class SettingsController extends Controller
     public function show(): Response
     {
         return Inertia::render('Settings/Index', [
-            'tree' => Hierarchy::tree(),
-            'panditas' => Hierarchy::panditas(),
+            'tree' => Lookups::tree(),
+            'panditas' => Lookups::panditas(),
         ]);
     }
 

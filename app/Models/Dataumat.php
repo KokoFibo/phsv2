@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Services\Lunar;
+use App\Support\Lookups;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -18,6 +19,13 @@ class Dataumat extends Model
 
     protected $table = 'dataumats';
     protected $guarded = ['id'];
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => Lookups::forgetYears());
+        static::deleted(fn () => Lookups::forgetYears());
+        static::restored(fn () => Lookups::forgetYears());
+    }
 
     protected function casts(): array
     {
