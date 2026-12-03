@@ -123,27 +123,27 @@ const open = (id) => router.visit(`/members?view=${id}`);
         <StatCard :label="$t('dashboard.vegetarian')" :value="`${stats.vegetarian_pct}%`" icon="pi-leaf" :hint="$t('dashboard.sd3hPending', { n: nf.format(stats.sd3h_pending) })" />
     </div>
 
-    <div class="mt-4 grid gap-4 lg:grid-cols-3">
-        <section class="surface p-4 sm:p-5 lg:col-span-2">
+    <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <section class="surface min-w-0 p-4 sm:p-5 lg:col-span-2">
             <h2 class="mb-4 font-semibold">{{ $t('dashboard.monthlyTitle') }}</h2>
-            <div class="h-64"><Chart type="bar" :data="monthlyData" :options="monthlyOptions" class="h-full" /></div>
+            <div class="relative h-64 min-w-0"><Chart type="bar" :data="monthlyData" :options="monthlyOptions" class="h-full w-full" /></div>
         </section>
-        <section class="surface p-4 sm:p-5">
+        <section class="surface min-w-0 p-4 sm:p-5">
             <h2 class="mb-4 font-semibold">{{ $t('dashboard.genderTitle') }}</h2>
-            <div class="h-64"><Chart type="doughnut" :data="genderData" :options="genderOptions" class="h-full" /></div>
+            <div class="relative h-64 min-w-0"><Chart type="doughnut" :data="genderData" :options="genderOptions" class="h-full w-full" /></div>
         </section>
     </div>
 
-    <div class="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <section class="surface p-4 sm:p-5 md:col-span-2 lg:col-span-1">
+    <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <section class="surface min-w-0 p-4 sm:p-5 md:col-span-2 lg:col-span-1">
             <h2 class="mb-4 font-semibold">{{ $t('dashboard.byCity') }}</h2>
-            <div v-if="byCity.length" class="h-64"><Chart type="bar" :data="cityData" :options="cityOptions" :plugins="cityPlugins" class="h-full" /></div>
+            <div v-if="byCity.length" class="relative h-64 min-w-0"><Chart type="bar" :data="cityData" :options="cityOptions" :plugins="cityPlugins" class="h-full w-full" /></div>
             <EmptyState v-else :title="$t('common.noData')" />
         </section>
 
         <BirthdayCard :initial="birthdays" />
 
-        <section class="surface p-4 sm:p-5">
+        <section class="surface min-w-0 p-4 sm:p-5">
             <div class="mb-3 flex items-center justify-between">
                 <h2 class="font-semibold">{{ $t('dashboard.recent') }}</h2>
                 <Link href="/members" class="text-sm font-medium" style="color: var(--p-primary-color)">{{ $t('common.viewAll') }}</Link>

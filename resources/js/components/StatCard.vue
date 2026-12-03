@@ -3,7 +3,7 @@ defineProps({ label: String, value: [Number, String], icon: String, trend: Numbe
 </script>
 
 <template>
-    <div class="surface flex flex-col gap-3 p-4 sm:p-5">
+    <div class="surface flex min-w-0 flex-col gap-3 p-4 sm:p-5">
         <div class="flex items-center justify-between">
             <span class="muted text-sm">{{ label }}</span>
             <span class="flex h-9 w-9 items-center justify-center rounded-lg" style="background: var(--p-highlight-background); color: var(--p-primary-color)">

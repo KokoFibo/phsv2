@@ -39,6 +39,8 @@ html {
 html,
 body {
     min-height: 100%;
+    max-width: 100%;
+    overflow-x: clip; /* safety net: the page itself never scrolls sideways */
 }
 body {
     font-family: var(--font-sans);
