@@ -140,7 +140,7 @@ const chipStyle = (c) =>
 </script>
 
 <template>
-    <section class="surface flex flex-col p-4 sm:p-5">
+    <section class="surface flex min-w-0 flex-col p-4 sm:p-5">
         <!-- text-balance: on a phone a long title breaks into two even lines instead of leaving one orphan word -->
         <h2 class="mb-3 text-balance font-semibold leading-snug">{{ $t('dashboard.birthdays') }}</h2>
 

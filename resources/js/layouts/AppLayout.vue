@@ -45,7 +45,7 @@ const tabActive = (h) => (h === '/members' ? current.value === '/members' : curr
 </script>
 
 <template>
-    <div class="min-h-screen lg:pl-64">
+    <div class="min-h-screen min-w-0 lg:pl-64">
         <!-- Desktop sidebar -->
         <aside class="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col px-4 py-5 lg:flex" style="background: var(--app-side)">
             <Link href="/dashboard" class="mb-8 block px-2"><BrandMark light /></Link>
@@ -88,7 +88,7 @@ const tabActive = (h) => (h === '/members' ? current.value === '/members' : curr
             <Menu ref="userMenu" :model="menuItems" popup />
         </header>
 
-        <main class="mx-auto w-full max-w-[1400px] px-3 pb-28 pt-5 sm:px-6 lg:pb-10">
+        <main class="mx-auto w-full min-w-0 max-w-[1400px] px-3 pb-28 pt-5 sm:px-6 lg:pb-10">
             <slot />
         </main>
 
