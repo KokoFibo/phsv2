@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Dataumat;
+use App\Support\Birthdays;
 use App\Support\Sql;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
@@ -57,8 +58,6 @@ class DashboardController extends Controller
             ->map(fn ($r) => ['name' => $r->name, 'total' => (int) $r->total])
             ->all();
 
-        $birthdays = $this->upcomingBirthdays($today);
-
         return Inertia::render('Dashboard', [
             'years' => ['current' => $year, 'previous' => $year - 1],
             'stats' => [
@@ -79,49 +78,8 @@ class DashboardController extends Controller
             'recent' => Dataumat::query()->with('vihara')->latest('id')->limit(6)->get()
                 ->map(fn ($m) => ['id' => $m->id, 'nama_umat' => $m->nama_umat, 'mandarin' => $m->mandarin,
                     'vihara' => $m->vihara?->nama_vihara, 'created_at' => $m->created_at?->toDateString()])->all(),
-            'birthdays' => array_slice($birthdays, 0, 8),
+            // the card shows one day at a time and fetches the other days itself (BirthdayController)
+            'birthdays' => Birthdays::forDate($today, $today) + ['days' => Birthdays::days($today)],
         ]);
-    }
-
-    /**
-     * Active members whose birthday falls within the next 30 days. The database narrows the table down to
-     * the (few) members whose month-day matches the window; only those rows are loaded and measured.
-     *
-     * @return list<array<string,mixed>>
-     */
-    private function upcomingBirthdays(CarbonImmutable $today): array
-    {
-        $window = [];
-        for ($i = 0; $i <= 30; $i++) {
-            $window[] = $today->addDays($i)->format('m-d');
-        }
-        // A 29 February birthday is celebrated on 1 March in non-leap years (same rule as setYear() below).
-        if (in_array('03-01', $window, true) && ! in_array('02-29', $window, true)) {
-            $window[] = '02-29';
-        }
-
-        $candidates = Dataumat::query()
-            ->where('status', 'active')
-            ->whereNotNull('tgl_lahir')
-            ->whereRaw(Sql::monthDay('tgl_lahir').' in ('.implode(',', array_fill(0, count($window), '?')).')', $window)
-            ->select('id', 'nama_umat', 'mandarin', 'hp', 'tgl_lahir')
-            ->get();
-
-        $birthdays = [];
-        foreach ($candidates as $m) {
-            $dob = CarbonImmutable::parse($m->tgl_lahir);
-            $next = $dob->setYear($today->year);
-            if ($next->lt($today)) {
-                $next = $next->addYear();
-            }
-            $in = (int) $today->diffInDays($next);
-            if ($in <= 30) {
-                $birthdays[] = ['id' => $m->id, 'nama_umat' => $m->nama_umat, 'mandarin' => $m->mandarin, 'hp' => $m->hp,
-                    'next_birthday' => $next->toDateString(), 'turns' => $next->year - $dob->year, 'in_days' => $in];
-            }
-        }
-        usort($birthdays, fn ($a, $b) => $a['in_days'] <=> $b['in_days']);
-
-        return $birthdays;
     }
 }

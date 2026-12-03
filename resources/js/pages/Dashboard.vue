@@ -3,14 +3,14 @@ import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import Avatar from 'primevue/avatar';
 import Button from 'primevue/button';
 import Chart from 'primevue/chart';
-import Tag from 'primevue/tag';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import BirthdayCard from '../components/BirthdayCard.vue';
 import EmptyState from '../components/EmptyState.vue';
 import PageHeader from '../components/PageHeader.vue';
 import StatCard from '../components/StatCard.vue';
 import { useTheme } from '../composables/useTheme';
-import { fmtDate, intlLocale, waLink } from '../lib';
+import { fmtDate, intlLocale } from '../lib';
 
 const props = defineProps({
     stats: Object,
@@ -18,7 +18,7 @@ const props = defineProps({
     byCity: Array,
     gender: Object,
     recent: Array,
-    birthdays: Array,
+    birthdays: Object, // { date, page, total, items, days, ... } of today; BirthdayCard loads the other days itself
     years: Object,
 });
 const { t, locale } = useI18n();
@@ -54,11 +54,43 @@ const cityData = computed(() => ({
     labels: props.byCity.map((c) => c.name),
     datasets: [{ data: props.byCity.map((c) => c.total), backgroundColor: '#e0850b', borderRadius: 6, maxBarThickness: 16 }],
 }));
+// "Umat per kota": the number is written at the end of each bar instead of on an x axis. A hidden axis plus some
+// right padding/headroom means the longest bar never touches the edge of the card and no tick label gets clipped.
+const cityValueLabels = {
+    id: 'cityValueLabels',
+    afterDatasetsDraw(chart) {
+        const { ctx } = chart;
+        ctx.save();
+        ctx.font = '600 11px "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif';
+        ctx.fillStyle = dark.value ? '#eceef4' : '#1d2230';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        chart.getDatasetMeta(0).data.forEach((bar, i) => ctx.fillText(nf.value.format(chart.data.datasets[0].data[i]), bar.x + 6, bar.y));
+        ctx.restore();
+    },
+};
+const cityPlugins = [cityValueLabels];
+const shortName = (name) => (name.length > 14 ? `${name.slice(0, 13)}…` : name); // the tooltip still shows the full name
 const cityOptions = computed(() => ({
     indexAxis: 'y',
     maintainAspectRatio: false,
+    layout: { padding: { right: 30 } },
     plugins: { legend: { display: false } },
-    scales: { x: { ...axis.value, beginAtZero: true }, y: { ...axis.value, grid: { display: false } } },
+    scales: {
+        x: { display: false, beginAtZero: true, grace: '8%' },
+        y: {
+            border: { display: false },
+            grid: { display: false },
+            ticks: {
+                color: textColor.value,
+                font: { size: 11 },
+                autoSkip: false,
+                callback(value) {
+                    return shortName(this.getLabelForValue(value));
+                },
+            },
+        },
+    },
 }));
 
 const genderData = computed(() => ({
@@ -74,7 +106,6 @@ const genderOptions = computed(() => ({
 const hour = new Date().getHours();
 const greeting = computed(() => (hour < 11 ? t('dashboard.morning') : hour < 17 ? t('dashboard.afternoon') : t('dashboard.evening')));
 const open = (id) => router.visit(`/members?view=${id}`);
-const bdayLabel = (b) => (b.in_days === 0 ? t('dashboard.today') : t('dashboard.inDays', { n: b.in_days }));
 </script>
 
 <template>
@@ -103,30 +134,14 @@ const bdayLabel = (b) => (b.in_days === 0 ? t('dashboard.today') : t('dashboard.
         </section>
     </div>
 
-    <div class="mt-4 grid gap-4 lg:grid-cols-3">
-        <section class="surface p-4 sm:p-5">
+    <div class="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <section class="surface p-4 sm:p-5 md:col-span-2 lg:col-span-1">
             <h2 class="mb-4 font-semibold">{{ $t('dashboard.byCity') }}</h2>
-            <div v-if="byCity.length" class="h-64"><Chart type="bar" :data="cityData" :options="cityOptions" class="h-full" /></div>
+            <div v-if="byCity.length" class="h-64"><Chart type="bar" :data="cityData" :options="cityOptions" :plugins="cityPlugins" class="h-full" /></div>
             <EmptyState v-else :title="$t('common.noData')" />
         </section>
 
-        <section class="surface p-4 sm:p-5">
-            <h2 class="mb-3 font-semibold">{{ $t('dashboard.birthdays') }}</h2>
-            <ul v-if="birthdays.length" class="flex flex-col divide-y hairline">
-                <li v-for="b in birthdays" :key="b.id" class="flex items-center gap-3 py-2.5">
-                    <Avatar :label="b.nama_umat.charAt(0)" shape="circle" />
-                    <button class="min-w-0 flex-1 text-left" @click="open(b.id)">
-                        <div class="truncate text-sm font-medium">{{ b.nama_umat }} <span v-if="b.mandarin" class="muted">{{ b.mandarin }}</span></div>
-                        <div class="muted text-xs">{{ fmtDate(b.next_birthday, locale, { day: 'numeric', month: 'short' }) }} · {{ $t('dashboard.turns', { n: b.turns }) }}</div>
-                    </button>
-                    <Tag :value="bdayLabel(b)" :severity="b.in_days === 0 ? 'warn' : 'secondary'" />
-                    <a v-if="waLink(b.hp)" :href="waLink(b.hp, $t('dashboard.waGreeting', { name: b.nama_umat }))" target="_blank" rel="noopener"
-                        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 transition hover:bg-emerald-500/25 dark:text-emerald-400"
-                        :title="$t('dashboard.sendWa')" :aria-label="`${$t('dashboard.sendWa')}: ${b.nama_umat}`"><i class="pi pi-whatsapp" /></a>
-                </li>
-            </ul>
-            <EmptyState v-else icon="pi-gift" :title="$t('dashboard.noBirthdays')" />
-        </section>
+        <BirthdayCard :initial="birthdays" />
 
         <section class="surface p-4 sm:p-5">
             <div class="mb-3 flex items-center justify-between">
@@ -135,9 +150,12 @@ const bdayLabel = (b) => (b.in_days === 0 ? t('dashboard.today') : t('dashboard.
             </div>
             <ul v-if="recent.length" class="flex flex-col divide-y hairline">
                 <li v-for="r in recent" :key="r.id" class="py-2.5">
-                    <button class="w-full text-left" @click="open(r.id)">
-                        <div class="truncate text-sm font-medium">{{ r.nama_umat }} <span v-if="r.mandarin" class="muted">{{ r.mandarin }}</span></div>
-                        <div class="muted truncate text-xs">{{ r.vihara }} · {{ fmtDate(r.created_at, locale) }}</div>
+                    <button type="button" class="flex w-full items-center gap-3 text-left" @click="open(r.id)">
+                        <Avatar :label="r.nama_umat.charAt(0)" shape="circle" class="shrink-0 !h-10 !w-10" />
+                        <span class="min-w-0 flex-1">
+                            <span class="block truncate text-sm font-medium">{{ r.nama_umat }} <span v-if="r.mandarin" class="muted">{{ r.mandarin }}</span></span>
+                            <span class="muted mt-0.5 block truncate text-xs">{{ r.vihara }} · {{ fmtDate(r.created_at, locale) }}</span>
+                        </span>
                     </button>
                 </li>
             </ul>

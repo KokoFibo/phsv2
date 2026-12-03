@@ -58,10 +58,12 @@ class DashboardAndLookupsTest extends TestCase
             ->where('stats.vegetarian_pct', 50)
             ->where('gender.male', 1)
             ->where('gender.female', 1)
-            ->has('birthdays', 1)
-            ->where('birthdays.0.nama_umat', 'Lahir Hari Ini')
-            ->where('birthdays.0.in_days', 0)
-            ->where('birthdays.0.turns', 30));
+            ->where('birthdays.total', 1) // today only; the deleted member does not count
+            ->where('birthdays.in_days', 0)
+            ->where('birthdays.items.0.nama_umat', 'Lahir Hari Ini')
+            ->where('birthdays.items.0.turns', 30)
+            ->has('birthdays.days', 6)
+            ->where('birthdays.days.0.count', 1));
     }
 
     public function test_dashboard_works_with_an_empty_database(): void
@@ -72,7 +74,9 @@ class DashboardAndLookupsTest extends TestCase
             ->where('stats.total', 0)
             ->where('stats.growth', null)
             ->where('stats.vegetarian_pct', 0)
-            ->has('birthdays', 0));
+            ->where('birthdays.total', 0)
+            ->has('birthdays.items', 0)
+            ->has('birthdays.days', 6));
     }
 
     public function test_cached_hierarchy_is_refreshed_when_master_data_changes(): void

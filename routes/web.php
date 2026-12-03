@@ -3,6 +3,7 @@
 use App\Http\Controllers\AppearanceController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
+use App\Http\Controllers\BirthdayController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GuideController;
 use App\Http\Controllers\ImportController;
@@ -42,6 +43,7 @@ Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')-
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::redirect('/', '/dashboard');
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
+    Route::get('/dashboard/birthdays', BirthdayController::class)->name('dashboard.birthdays');
 
     Route::get('/members/export/excel', [MemberExportController::class, 'excel'])->name('members.export.excel');
     Route::get('/members/export/print', [MemberExportController::class, 'print'])->name('members.export.print');
