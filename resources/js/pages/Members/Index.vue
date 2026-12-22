@@ -25,13 +25,12 @@ import Field from '../../components/Field.vue';
 import MemberDetail from '../../components/MemberDetail.vue';
 import PageHeader from '../../components/PageHeader.vue';
 import { useIsMobile } from '../../composables/useIsMobile';
-import { buildQuery, fmtDate } from '../../lib';
+import { buildQuery, fmtDate, waLink } from '../../lib';
 
 const props = defineProps({ members: Object, filters: Object, tree: Array, panditas: Array, years: Array, statuses: Array, canEdit: Boolean, view: Number, serverPdf: Boolean });
 const { t, locale } = useI18n();
 const confirm = useConfirm();
 const mobile = useIsMobile();
-const compact = useIsMobile('(max-width: 1023px)'); // phones + tablets: side sheet; desktop: centered dialog
 
 // ---------- filter state ----------
 const num = (v) => (v === null || v === undefined || v === '' ? null : Number(v));
@@ -84,10 +83,48 @@ const onPage = (e) => { f.per_page = e.rows; go({ page: e.page + 1 }); };
 const onSort = (e) => { f.sort = e.sortField ?? 'id'; f.dir = e.sortOrder === 1 ? 'asc' : 'desc'; go({ page: null }); };
 const date = (s) => fmtDate(s, locale.value);
 
-// ---------- detail drawer ----------
+// ---------- detail modal ----------
 const drawer = reactive({ open: false, id: null });
-const openDetail = (id) => { drawer.id = id; drawer.open = true; };
-onMounted(() => props.view && openDetail(props.view));
+
+function viewUrl(id = null) {
+    const params = new URLSearchParams(window.location.search);
+    if (id) params.set('view', String(id));
+    else params.delete('view');
+    const qs = params.toString();
+    return qs ? `/members?${qs}` : '/members';
+}
+function syncView(id, options = {}) {
+    router.get(viewUrl(id), {}, {
+        preserveState: true,
+        preserveScroll: true,
+        replace: options.replace ?? false,
+        only: ['view'],
+        onSuccess: options.onSuccess,
+        onError: options.onError,
+    });
+}
+function showDetail(id) {
+    drawer.id = id;
+    drawer.open = true;
+}
+function openDetail(id) {
+    showDetail(id);
+    if (props.view !== id) syncView(id);
+}
+function closeDetail() {
+    drawer.open = false;
+    syncView(null, { replace: true });
+}
+function onDetailVisible(visible) {
+    if (!visible) closeDetail();
+}
+watch(() => props.view, (id) => {
+    if (id) showDetail(id);
+    else drawer.open = false;
+});
+onMounted(() => {
+    if (props.view) showDetail(props.view);
+});
 
 function remove(row) {
     confirm.require({
@@ -96,7 +133,14 @@ function remove(row) {
         icon: 'pi pi-exclamation-triangle',
         rejectProps: { label: t('common.cancel'), severity: 'secondary', outlined: true },
         acceptProps: { label: t('common.delete'), severity: 'danger' },
-        accept: () => { drawer.open = false; router.delete(`/members/${row.id}`, { preserveScroll: true }); },
+        accept: () => {
+            const hadView = drawer.open || new URLSearchParams(window.location.search).has('view');
+            drawer.open = false;
+            const del = () => router.delete(`/members/${row.id}`, { preserveScroll: true });
+            // Remove ?view= first so the delete redirect returns to the list, not the deleted member.
+            if (hadView) syncView(null, { replace: true, onSuccess: del, onError: del });
+            else del();
+        },
     });
 }
 
@@ -215,13 +259,19 @@ function sendEmail() {
                     </div>
                 </template>
             </Column>
-            <Column header-class="w-28" body-class="text-right">
+            <Column header-class="w-36" body-class="text-right">
                 <template #body="{ data }">
-                    <div class="flex justify-end gap-1">
-                        <Button icon="pi pi-eye" text rounded severity="secondary" :aria-label="$t('common.view')" @click="openDetail(data.id)" />
+                    <div class="flex items-center justify-end gap-1">
+                        <a
+                            v-if="waLink(data.hp)" :href="waLink(data.hp)" target="_blank" rel="noopener"
+                            class="wa-btn wa-btn--icon" :title="$t('member.whatsapp')" :aria-label="$t('member.whatsapp')" @click.stop
+                        >
+                            <i class="pi pi-whatsapp" aria-hidden="true" />
+                        </a>
+                        <Button icon="pi pi-eye" text rounded severity="secondary" size="small" :aria-label="$t('common.view')" @click="openDetail(data.id)" />
                         <template v-if="canEdit">
-                            <Link :href="`/members/${data.id}/edit`"><Button icon="pi pi-pencil" text rounded severity="secondary" :aria-label="$t('common.edit')" /></Link>
-                            <Button icon="pi pi-trash" text rounded severity="danger" :aria-label="$t('common.delete')" @click="remove(data)" />
+                            <Link :href="`/members/${data.id}/edit`"><Button icon="pi pi-pencil" text rounded severity="secondary" size="small" :aria-label="$t('common.edit')" /></Link>
+                            <Button icon="pi pi-trash" text rounded severity="danger" size="small" :aria-label="$t('common.delete')" @click="remove(data)" />
                         </template>
                     </div>
                 </template>
@@ -245,11 +295,19 @@ function sendEmail() {
                     <p class="muted text-xs">{{ r.kota }} · {{ r.group }} · {{ r.umur !== null ? $t('member.years', { n: r.umur }) : '' }}</p>
                 </div>
             </div>
+            <div v-if="waLink(r.hp)" class="mt-3 flex justify-end border-t pt-2.5 hairline">
+                <a
+                    :href="waLink(r.hp)" target="_blank" rel="noopener"
+                    class="wa-btn wa-btn--pill" :aria-label="`${$t('member.whatsapp')}: ${r.nama_umat}`" @click.stop
+                >
+                    <i class="pi pi-whatsapp" aria-hidden="true" /><span>{{ $t('member.whatsapp') }}</span>
+                </a>
+            </div>
         </article>
         <Paginator :rows="meta.per_page" :first="(meta.current_page - 1) * meta.per_page" :total-records="meta.total" template="PrevPageLink CurrentPageReport NextPageLink" current-page-report-template="{currentPage} / {totalPages}" @page="onPage" />
     </section>
 
-    <MemberDetail v-model:visible="drawer.open" :id="drawer.id" :can-edit="canEdit" :compact="compact" @delete="remove" />
+    <MemberDetail :visible="drawer.open" :id="drawer.id" :can-edit="canEdit" @update:visible="onDetailVisible" @delete="remove" />
 
     <!-- Email export -->
     <Dialog v-model:visible="email.open" modal :header="$t('export.emailTitle')" :style="{ width: '30rem', maxWidth: '95vw' }">
@@ -270,3 +328,17 @@ function sendEmail() {
         </form>
     </Dialog>
 </template>
+
+<style scoped>
+.wa-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+    border: 1px solid transparent; border-radius: 8px; background: #25d366; color: #fff;
+    font-size: 0.78rem; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap;
+    transition: background 0.15s;
+}
+.wa-btn:hover { background: #20bd5a; color: #fff; }
+.wa-btn:focus-visible { outline: 2px solid #25d366; outline-offset: 2px; }
+.wa-btn i { font-size: 0.86rem; }
+.wa-btn--icon { width: 30px; height: 30px; }
+.wa-btn--pill { height: 34px; padding: 0 0.65rem; }
+</style>

@@ -51,6 +51,9 @@ export default {
         lightMode: "切換為淺色模式",
         darkMode: "切換為深色模式",
         loadFailed: "無法載入此筆資料，請再試一次。",
+        retry: "重試",
+        moreActions: "其他操作",
+        dateTime: "日期與時間",
         newItem: "新增{entity}",
         editItem: "編輯{entity}",
     },
@@ -108,8 +111,8 @@ export default {
         keterangan: "備註",
     },
     gender: {
-        male: "男（乾／童）",
-        female: "女（坤／女）",
+        male: "乾／童",
+        female: "坤／女",
     },
     status: {
         active: "正常",
@@ -172,7 +175,7 @@ export default {
         motto: "佛法啟迪人生",
         notYet: "尚未",
         guides: "引保師",
-        whatsapp: "WhatsApp 聯絡",
+        whatsapp: "WhatsApp",
         call: "撥打電話",
         mainInfo: "基本資料",
         contactAddress: "聯絡方式與地址",
@@ -429,7 +432,7 @@ export default {
             s6: "**詳細資料**：點選道親姓名。**修改**：鉛筆圖示。**刪除**：垃圾桶圖示——道親會移至**「已刪除封存」**，管理員可以還原（見「「已刪除封存」」）。",
             s7: "在**地圖位置**區塊可搜尋地址、點選地圖或拖曳大頭針來標示道親住家；詳細資料會顯示小地圖，可在 Google 地圖開啟並規劃路線。",
             tip: "乾坤童女會自動判定：男性為乾（16 歲以下為童），女性為坤（16 歲以下為女）。",
-            s8: "在道親詳細資料中，若有手機、電話或電子郵件，會出現 **WhatsApp**（位於乾坤字左側）、**電話**與**電子郵件**按鈕，可直接聯絡。**鉛筆圖示**可開啟修改表單。",
+            s8: "在道親詳細資料的「聯絡方式與地址」卡片中，可用 **WhatsApp**、**電話**與**電子郵件**按鈕直接聯絡。平板與手機下方也提供 **WhatsApp** 與 **編輯**按鈕；鉛筆圖示可開啟修改表單。",
         },
         filter: {
             title: "搜尋與篩選",

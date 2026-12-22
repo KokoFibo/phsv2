@@ -9,6 +9,7 @@ import Toast from 'primevue/toast';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import BrandMark from '../components/BrandMark.vue';
+import DateTimeLunar from '../components/DateTimeLunar.vue';
 import LocaleSwitcher from '../components/LocaleSwitcher.vue';
 import NavList from '../components/NavList.vue';
 import ThemeToggle from '../components/ThemeToggle.vue';
@@ -73,6 +74,7 @@ const tabActive = (h) => (h === '/members' ? current.value === '/members' : curr
             <Button class="lg:!hidden" icon="pi pi-bars" text rounded severity="secondary" :aria-label="$t('nav.menu')" @click="open = true" />
             <Link href="/dashboard" class="flex items-center lg:hidden" aria-label="PHS"><img src="/images/Logo_PHS_200x200.png" alt="PHS" width="32" height="32" class="h-8 w-8 rounded-full bg-white object-contain" /></Link>
             <div class="flex-1" />
+            <DateTimeLunar />
             <LocaleSwitcher />
             <ThemeToggle />
             <button
