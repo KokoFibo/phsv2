@@ -51,6 +51,9 @@ export default {
         lightMode: "Ganti ke mode terang",
         darkMode: "Ganti ke mode gelap",
         loadFailed: "Data tidak dapat dimuat. Silakan coba lagi.",
+        retry: "Coba lagi",
+        moreActions: "Aksi lainnya",
+        dateTime: "Tanggal & waktu",
         newItem: "{entity} baru",
         editItem: "Ubah {entity}",
     },
@@ -109,7 +112,7 @@ export default {
     },
     gender: {
         male: "Laki-laki",
-        female: "Perempuan",
+        female: "Wanita",
     },
     status: {
         active: "Aktif",
@@ -172,7 +175,7 @@ export default {
         motto: "Dharma Menginspirasi Kehidupan",
         notYet: "Belum",
         guides: "Pembimbing",
-        whatsapp: "Chat WhatsApp",
+        whatsapp: "WhatsApp",
         call: "Telepon",
         mainInfo: "Informasi utama",
         contactAddress: "Kontak & alamat",
@@ -428,8 +431,8 @@ export default {
             s5: "Pakai **Simpan & tambah lagi** untuk memasukkan banyak umat di vihara yang sama tanpa memilih ulang.",
             s6: "**Detail**: klik nama umat. **Ubah**: ikon pensil. **Hapus**: ikon tempat sampah — umat dipindahkan ke **Arsip Terhapus** dan bisa dipulihkan oleh Administrator (lihat bagian Arsip Terhapus).",
             s7: "Di bagian **Lokasi di peta**, cari alamat, klik peta, atau seret pin untuk menandai rumah umat. Di detail umat tampil peta kecil yang bisa dibuka di Google Maps beserta tombol rute.",
-            tip: "Chien Khun (乾坤童女) terisi otomatis: laki-laki 乾 (童 jika usia ≤ 16 tahun), perempuan 坤 (女 jika usia ≤ 16 tahun).",
-            s8: "Di detail umat, jika nomor HP, telepon, atau email terisi, tombol **WhatsApp** (di kiri huruf 乾/坤), **telepon**, dan **email** muncul untuk langsung menghubungi. Tombol **ikon pensil** membuka form ubah.",
+            tip: "Chien Khun (乾坤童女) terisi otomatis: laki-laki 乾 (童 jika usia ≤ 16 tahun), wanita 坤 (女 jika usia ≤ 16 tahun).",
+            s8: "Di detail umat, tombol **WhatsApp**, **telepon**, dan **email** ada di kartu **Kontak & alamat** untuk langsung menghubungi. Di tablet dan ponsel, tombol **WhatsApp** dan **Ubah** juga tersedia di bagian bawah; ikon pensil membuka form ubah.",
         },
         filter: {
             title: "Mencari & Memfilter",

@@ -155,6 +155,7 @@ class Dataumat extends Model
             'id' => $this->id,
             'nama_umat' => $this->nama_umat,
             'nama_alias' => $this->nama_alias,
+            'hp' => $this->hp,
             'mandarin' => $this->mandarin,
             'gender' => $this->gender,
             'chienkhun' => $this->chienkhun,

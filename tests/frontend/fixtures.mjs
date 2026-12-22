@@ -4,7 +4,7 @@ const tree = [
     { id: 2, name: 'Bandung', groups: [{ id: 2, name: 'Group B', viharas: [{ id: 3, name: 'Vihara Tiga' }] }] },
 ];
 const panditas = [{ id: 1, name: 'Pandita Wong' }];
-const row = { id: 1, nama_umat: 'Budi Santoso', nama_alias: 'Ah Budi', mandarin: '王小明', gender: 'male', chienkhun: '乾', umur: 41, tgl_lahir: '1985-03-02', tgl_mohonTao: '2010-05-01', status: 'active', kota: 'Jakarta', group: 'Group A', vihara: 'Vihara Satu', pandita: 'Pandita Wong', vegetarian: true, sd3h: false };
+const row = { id: 1, nama_umat: 'Budi Santoso', nama_alias: 'Ah Budi', mandarin: '王小明', hp: '0812-3456-789', gender: 'male', chienkhun: '乾', umur: 41, tgl_lahir: '1985-03-02', tgl_mohonTao: '2010-05-01', status: 'active', kota: 'Jakarta', group: 'Group A', vihara: 'Vihara Satu', pandita: 'Pandita Wong', vegetarian: true, sd3h: false };
 const user = { id: 1, name: 'Anton Phan', email: 'kokonacci@gmail.com', initials: 'AP', role: 3, role_label: 'Developer', locale: 'id', theme: 'light', vihara_id: 1, pandita_id: 1 };
 
 export default {
